@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const inventory_controller_1 = require("./inventory.controller");
+const middlewares_1 = require("../../commons/middlewares");
+const inventory_pipe_1 = require("./inventory.pipe");
+const router = (0, express_1.Router)();
+router.get("/list", (0, middlewares_1.validationMiddleware)(inventory_pipe_1.GetInventoriesSchema, "query"), inventory_controller_1.inventoryController.getInventories);
+router.get("/report", (0, middlewares_1.validationMiddleware)(inventory_pipe_1.GetReportInventorySchema, "query"), inventory_controller_1.inventoryController.getReportInventory);
+router.patch("/", (0, middlewares_1.validationMiddleware)(inventory_pipe_1.UpdateInventorySchema), inventory_controller_1.inventoryController.updateInventory);
+exports.default = router;

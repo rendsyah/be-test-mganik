@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  tsConfig = "./tsconfig.prisma.json"
+  output   = "../src/commons/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+}
+
+enum StockAction {
+  IN
+  OUT
+  ADJUST
+}
+
+model category {
+  id        Int       @id @default(autoincrement())
+  name      String
+  status    Status    @default(ACTIVE)
+
+  products  product[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model product {
+  id          Int        @id @default(autoincrement())
+  name        String
+  status      Status     @default(ACTIVE)
+  stock       Int        @default(0)
+
+  category_id  Int
+  category    category   @relation(fields: [category_id], references: [id])
+
+  stockLogs   stock_log[]
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model stock_log {
+  id            Int          @id @default(autoincrement())
+
+  product_id    Int
+  product       product      @relation(fields: [product_id], references: [id])
+
+  action        StockAction
+  quantity      Int
+  stockBefore   Int
+  stockAfter    Int
+
+  note          String?
+  createdAt     DateTime     @default(now())
+}

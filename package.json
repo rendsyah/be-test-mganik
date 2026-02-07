@@ -1,0 +1,47 @@
+{
+  "name": "be-test-mganik",
+  "version": "1.0.0",
+  "description": "BE Test MGanik",
+  "scripts": {
+    "dev": "nodemon src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "migration:migrate": "prisma migrate dev",
+    "migration:deploy": "prisma migrate deploy",
+    "migration:generate": "prisma generate",
+    "migration:reset": "prisma migrate reset",
+    "seed:run": "ts-node prisma/seed.ts"
+  },
+  "author": "Rendy Ferdiansyah",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.3.0",
+    "@prisma/client": "^7.3.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1",
+    "pg": "^8.18.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^25.2.1",
+    "@types/pg": "^8.16.0",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
+    "nodemon": "^3.1.11",
+    "prisma": "^7.3.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
